@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人博客 - 重新部署</title>
-    <meta name="description" content="包含完整美术效果的个人博客">
+    <title>我的个人博客 - 完整版</title>
+    <meta name="description" content="包含完整美术效果、丰富博客内容和开场加载动画的个人博客">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="我的个人博客">
-    <meta property="og:description" content="包含背景轮播、雪花效果和卷轴样式的个人博客">
+    <meta property="og:title" content="我的个人博客 - 完整版">
+    <meta property="og:description" content="包含背景轮播、雪花效果、卷轴样式、丰富博客内容和开场加载动画的个人博客">
     <meta property="og:image" content="/assets/392e64c36fb7df3badbe91f3b086a3de1029869770.jpg">
     <meta property="og:type" content="website">
     
@@ -240,6 +240,200 @@
             font-family: var(--serif);
         }
         
+        /* 诗歌两列布局 */
+        .poem-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        
+        .poem-column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border: 1px solid rgba(173, 216, 230, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .poem-column h3 {
+            text-align: center;
+            color: #5a7d9a;
+            margin-bottom: 1.2rem;
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            border-bottom: 2px solid rgba(90, 125, 154, 0.3);
+            padding-bottom: 0.5rem;
+        }
+        
+        .poem-stanza {
+            text-align: left;
+            line-height: 1.9;
+        }
+        
+        .poem-stanza p {
+            margin-bottom: 0.8rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+        
+        .poem-stanza p::before {
+            content: '❧';
+            position: absolute;
+            left: -0.5rem;
+            color: #8b4513;
+            opacity: 0.6;
+        }
+        
+        .poem-meta {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            font-size: 0.95rem;
+            border-top: 1px dashed rgba(102, 102, 102, 0.3);
+            padding-top: 1rem;
+        }
+        
+        /* 暗色主题适配 */
+        [data-theme="dark"] .poem-column {
+            background: rgba(30, 30, 35, 0.7);
+            border-color: rgba(100, 150, 200, 0.2);
+        }
+        
+        [data-theme="dark"] .poem-column h3 {
+            color: #83c9ff;
+            border-bottom-color: rgba(131, 201, 255, 0.3);
+        }
+        
+        [data-theme="dark"] .poem-stanza p {
+            color: #e0e0e0;
+        }
+        
+        [data-theme="dark"] .poem-meta {
+            color: #aaa;
+            border-top-color: rgba(170, 170, 170, 0.3);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .poem-columns {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .poem-column {
+                min-width: 100%;
+            }
+            
+            .poem-stanza p {
+                padding-left: 0.8rem;
+            }
+        }
+        
+        /* 文章分类标签 */
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(173, 216, 230, 0.3);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--serif);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-tab:hover {
+            background: rgba(173, 216, 230, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .category-tab.active {
+            background: rgba(26, 115, 232, 0.15);
+            border-color: rgba(26, 115, 232, 0.4);
+            color: var(--link);
+            font-weight: 600;
+        }
+        
+        [data-theme="dark"] .category-tab {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(131, 201, 255, 0.2);
+        }
+        
+        [data-theme="dark"] .category-tab:hover {
+            background: rgba(131, 201, 255, 0.15);
+        }
+        
+        [data-theme="dark"] .category-tab.active {
+            background: rgba(103, 198, 255, 0.2);
+            border-color: rgba(103, 198, 255, 0.4);
+        }
+        
+        /* 文章容器 */
+        .articles-container {
+            margin-top: 1rem;
+        }
+        
+        .article-category {
+            margin-bottom: 3rem;
+        }
+        
+        .article-category h3 {
+            color: var(--link);
+            margin-bottom: 1.5rem;
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            border-bottom: 2px solid rgba(173, 216, 230, 0.3);
+            padding-bottom: 0.5rem;
+        }
+        
+        /* 诗歌文章卡片特殊样式 */
+        .post-card.poem-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.9) 100%);
+            border: 1px solid rgba(173, 216, 230, 0.4);
+        }
+        
+        [data-theme="dark"] .post-card.poem-card {
+            background: linear-gradient(135deg, rgba(30, 30, 40, 0.9) 0%, rgba(40, 45, 60, 0.85) 100%);
+            border: 1px solid rgba(100, 150, 200, 0.3);
+        }
+        
+        .poem-content {
+            line-height: 1.9;
+            font-family: var(--serif);
+        }
+        
+        .poem-content p {
+            margin-bottom: 0.8rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        
+        .poem-content p::before {
+            content: '❧';
+            position: absolute;
+            left: 0;
+            color: #8b4513;
+            opacity: 0.7;
+        }
+        
+        [data-theme="dark"] .poem-content p::before {
+            color: #d4af37;
+        }
+        
         /* 文章卡片 */
         .post-card {
             background: var(--bg);
@@ -277,6 +471,194 @@
         }
         
         /* 响应式 */
+        /* 开场加载动画 - 古典风格 */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/392e64c36fb7df3badbe91f3b086a3de1029869770.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s ease;
+        }
+        
+        .loading-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        
+        .loading-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            width: 70px;
+            height: 70px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: #d4af37;
+            border-right-color: rgba(212, 175, 55, 0.7);
+            animation: spin 1.5s linear infinite;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .loading-spinner::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: #fff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-family: var(--serif);
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .loading-subtext {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            max-width: 400px;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-family: var(--serif);
+        }
+        
+        /* 古典风格进度条 */
+        .loading-progress-container {
+            width: 100%;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+        
+        .loading-progress-label {
+            color: #d4af37;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--serif);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .loading-progress {
+            width: 100%;
+            height: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .loading-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg,
+                #8b4513 0%,
+                #d4af37 30%,
+                #ffd700 50%,
+                #d4af37 70%,
+                #8b4513 100%);
+            border-radius: 6px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loading-progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0.2) 0%,
+                rgba(255, 255, 255, 0.05) 100%);
+            border-radius: 6px;
+        }
+        
+        .loading-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 100%;
+            background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0.3),
+                rgba(255, 255, 255, 0.1));
+            animation: shimmer 2s infinite;
+            filter: blur(2px);
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(500%); }
+        }
+        
+        .loading-progress-decoration {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+        
+        .loading-progress-decoration::before,
+        .loading-progress-decoration::after {
+            content: '❖';
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+        
         @media (max-width: 768px) {
             .content {
                 margin: 1rem;
@@ -292,10 +674,44 @@
             nav a {
                 margin: 0 0.5rem;
             }
+            
+            .loading-spinner {
+                width: 60px;
+                height: 60px;
+                border-width: 5px;
+            }
+            
+            .loading-text {
+                font-size: 1.2rem;
+            }
+            
+            .loading-progress {
+                width: 250px;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- 开场加载动画 - 古典风格 -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">博客加载中</div>
+            <div class="loading-subtext">正在为您准备古典雅致的阅读体验</div>
+            
+            <div class="loading-progress-container">
+                <div class="loading-progress-label">
+                    <span>加载进度</span>
+                    <span id="loading-percentage">0%</span>
+                </div>
+                <div class="loading-progress-decoration"></div>
+                <div class="loading-progress">
+                    <div class="loading-progress-bar" id="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <!-- 背景幻灯片 -->
     <div class="bg-slideshow">
         <div class="bg-slide active" style="background-image: url('assets/392e64c36fb7df3badbe91f3b086a3de1029869770.jpg')"></div>
@@ -326,18 +742,19 @@
         <h1>欢迎来到我的博客</h1>
         <p>这是一个重新部署的版本，包含所有美术效果：</p>
         
-        <!-- 诗歌/卷轴样式区域 -->
-        <section class="poem-section scroll">
-            <h2>卷轴样式展示</h2>
-            <div class="poem-text">
-                <p>此区域展示了卷轴样式效果</p>
-                <p>背景有渐变和边框装饰</p>
-                <p>适合展示诗歌或重要内容</p>
-            </div>
-        </section>
-        
         <section id="articles">
-            <h2>最新文章</h2>
+            <h2>文章分类</h2>
+            
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">全部文章</button>
+                <button class="category-tab" data-category="tech">技术文章</button>
+                <button class="category-tab" data-category="poem">诗歌作品</button>
+            </div>
+            
+            <div class="articles-container">
+                <!-- 技术文章分类 -->
+                <div class="article-category" id="tech-articles">
+                    <h3>技术文章</h3>
             
             <article class="post-card">
                 <h3>静态网站生成器全面解析</h3>
@@ -362,6 +779,77 @@
                 <p class="post-date">2026年3月12日</p>
                 <p>探讨如何实现背景轮播、雪花动画、卷轴样式等前端美术效果，提升网站视觉体验。</p>
             </article>
+            
+            <article class="post-card">
+                <h3>现代CSS布局技巧</h3>
+                <p class="post-date">2026年3月11日</p>
+                <p>深入讲解Flexbox、Grid、CSS Subgrid等现代布局技术，以及如何创建响应式设计的最佳实践。</p>
+            </article>
+            
+            <article class="post-card">
+                <h3>JavaScript性能优化指南</h3>
+                <p class="post-date">2026年3月10日</p>
+                <p>从代码分割、懒加载到Web Workers，全面介绍提升JavaScript应用性能的各种策略和工具。</p>
+            </article>
+            
+            <article class="post-card">
+                <h3>TypeScript在大型项目中的应用</h3>
+                <p class="post-date">2026年3月9日</p>
+                <p>分享TypeScript在大型前端项目中的最佳实践，包括类型安全、模块化设计和工具链配置。</p>
+            </article>
+            
+            <article class="post-card">
+                <h3>Web动画设计原则</h3>
+                <p class="post-date">2026年3月8日</p>
+                <p>探讨如何设计流畅的Web动画，包括性能考虑、用户体验和现代CSS/JavaScript动画技术。</p>
+            </article>
+            
+            <article class="post-card">
+                <h3>响应式图片优化策略</h3>
+                <p class="post-date">2026年3月7日</p>
+                <p>学习如何为不同设备提供优化的图片资源，包括图片格式选择、懒加载和CDN最佳实践。</p>
+            </article>
+                </div>
+                
+                <!-- 诗歌作品分类 -->
+                <div class="article-category" id="poem-articles">
+                    <h3>诗歌作品</h3>
+                    
+                    <article class="post-card poem-card">
+                        <h3>《雪辞夕颜》</h3>
+                        <p class="post-date">2026年3月16日 • 古典诗歌</p>
+                        <div class="poem-content">
+                            <p>雪国倾散银裳兮，照雪驹以月颜。</p>
+                            <p>叶若其辞归烨兮，散雪洲以殇雪。</p>
+                            <p>舞女漫步伊豆兮，眺落日以远帆。</p>
+                            <p>羞雨夜寐竹月兮，喃舞履远寒泥。</p>
+                            <p>夕颜远辞秋悦兮，徒名深秋幽长。</p>
+                            <p>茜空还顾夕颜兮，秋长相顾其名。</p>
+                            <p>山漫秋霞隐墨兮，恰荻风抚相颜。</p>
+                            <p>还踏歌以佩兰兮，映夕颜于汝前。</p>
+                            <br>
+                            <p>《雪辞夕顔》</p>
+                            <p>（せつじ ゆうがお）</p>
+                            <p>雪国銀の衣傾け</p>
+                            <p>雪駒照らす月の顔</p>
+                            <p>葉は烨を辞し帰り</p>
+                            <p>雪洲に散るは殇の雪</p>
+                            <p>伊豆に舞姫漫步し</p>
+                            <p>落日眺むる遠き帆</p>
+                            <p>竹月羞らう雨夜</p>
+                            <p>遠き寒泥に舞履喃く</p>
+                            <p>夕顔秋の悦びを遠ざけ</p>
+                            <p>虚しき秋深きに名を留む</p>
+                            <p>茜空猶夕顔を顧み</p>
+                            <p>秋長し其の名を顧みる</p>
+                            <p>山に漫る秋霞墨を隱し</p>
+                            <p>恰も荻風相顔を撫でる</p>
+                            <p>歌踏み蘭を佩きて還らむ</p>
+                            <p>夕顔を汝の前に映さん</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
         
         <section id="about" style="margin-top: 3rem;">
@@ -374,6 +862,8 @@
                 <li>卷轴样式内容区域</li>
                 <li>亮/暗主题切换</li>
                 <li>响应式设计</li>
+                <li>丰富的博客内容</li>
+                <li>开场加载动画</li>
             </ul>
         </section>
     </main>
@@ -401,6 +891,133 @@
             const next = current === 'dark' ? 'light' : 'dark';
             setTheme(next);
         });
+        
+        // 文章分类切换功能
+        function initCategoryTabs() {
+            const tabs = document.querySelectorAll('.category-tab');
+            const techArticles = document.getElementById('tech-articles');
+            const poemArticles = document.getElementById('poem-articles');
+            
+            if (!tabs.length) return;
+            
+            // 显示所有文章（默认状态）
+            function showAllArticles() {
+                techArticles.style.display = 'block';
+                poemArticles.style.display = 'block';
+            }
+            
+            // 只显示技术文章
+            function showTechArticles() {
+                techArticles.style.display = 'block';
+                poemArticles.style.display = 'none';
+            }
+            
+            // 只显示诗歌文章
+            function showPoemArticles() {
+                techArticles.style.display = 'none';
+                poemArticles.style.display = 'block';
+            }
+            
+            // 为每个标签添加点击事件
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // 移除所有标签的active类
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // 给当前点击的标签添加active类
+                    tab.classList.add('active');
+                    
+                    // 根据data-category属性切换显示内容
+                    const category = tab.getAttribute('data-category');
+                    
+                    switch(category) {
+                        case 'all':
+                            showAllArticles();
+                            break;
+                        case 'tech':
+                            showTechArticles();
+                            break;
+                        case 'poem':
+                            showPoemArticles();
+                            break;
+                        default:
+                            showAllArticles();
+                    }
+                });
+            });
+            
+            // 初始状态：显示所有文章
+            showAllArticles();
+        }
+        
+        // 开场加载动画控制 - 古典风格
+        function initLoadingScreen() {
+            const loadingScreen = document.getElementById('loading-screen');
+            const progressBar = document.getElementById('loading-progress');
+            const loadingText = document.querySelector('.loading-text');
+            const loadingPercentage = document.getElementById('loading-percentage');
+            
+            if (!loadingScreen) return;
+            
+            // 模拟加载进度
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 12 + 3; // 更平滑的进度增长
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = `${progress}%`;
+                loadingPercentage.textContent = `${Math.round(progress)}%`;
+                
+                // 更新加载文本 - 古典风格
+                if (progress < 25) {
+                    loadingText.textContent = '初始化古典环境...';
+                } else if (progress < 50) {
+                    loadingText.textContent = '加载卷轴内容...';
+                } else if (progress < 75) {
+                    loadingText.textContent = '准备美术效果...';
+                } else if (progress < 95) {
+                    loadingText.textContent = '最终调整...';
+                } else {
+                    loadingText.textContent = '准备就绪';
+                }
+                
+                // 加载完成
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    loadingText.textContent = '欢迎进入博客';
+                    loadingPercentage.textContent = '100%';
+                    
+                    // 延迟隐藏加载屏幕，让用户看到完成状态
+                    setTimeout(() => {
+                        loadingScreen.classList.add('hidden');
+                        
+                        // 完全移除加载屏幕（可选）
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 1000);
+                    }, 800);
+                }
+            }, 180);
+            
+            // 确保页面内容在加载完成后才显示
+            document.body.style.overflow = 'hidden';
+            
+            // 页面完全加载后强制完成
+            window.addEventListener('load', () => {
+                clearInterval(progressInterval);
+                progressBar.style.width = '100%';
+                loadingPercentage.textContent = '100%';
+                loadingText.textContent = '欢迎进入博客';
+                
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 1000);
+                }, 1000);
+            });
+        }
         
         // 雪花效果
         function createSnowflakes() {
@@ -447,8 +1064,10 @@
         
         // 页面加载完成后初始化
         document.addEventListener('DOMContentLoaded', () => {
+            initLoadingScreen();
             createSnowflakes();
             initSlideshow();
+            initCategoryTabs();
         });
     </script>
 </body>

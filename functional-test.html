@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分类功能实际测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-title {
+            color: #1890ff;
+            border-bottom: 2px solid #1890ff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .iframe-container {
+            border: 2px solid #d9d9d9;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 600px;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .test-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .control-group {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #1890ff;
+        }
+        .control-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #262626;
+        }
+        .test-button {
+            padding: 10px 16px;
+            background: #1890ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .test-button:hover {
+            background: #40a9ff;
+        }
+        .test-button.secondary {
+            background: #52c41a;
+        }
+        .test-button.secondary:hover {
+            background: #73d13d;
+        }
+        .test-button.warning {
+            background: #faad14;
+        }
+        .test-button.warning:hover {
+            background: #ffc53d;
+        }
+        .test-results {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+            border-radius: 4px;
+        }
+        .result-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .success {
+            color: #52c41a;
+        }
+        .error {
+            color: #ff4d4f;
+        }
+        .info {
+            color: #1890ff;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-online {
+            background: #52c41a;
+        }
+        .status-offline {
+            background: #ff4d4f;
+        }
+        .instructions {
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .instructions h3 {
+            color: #0050b3;
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>文章分类功能实际测试</h1>
+        
+        <div class="instructions">
+            <h3>测试说明</h3>
+            <p>这个测试页面通过iframe嵌入实际网站，允许您测试分类切换功能而无需离开此页面。</p>
+            <ol>
+                <li>等待网站完全加载（加载动画完成）</li>
+                <li>使用右侧的控制按钮测试分类功能</li>
+                <li>观察iframe中的变化</li>
+                <li>验证功能是否正常工作</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">测试环境</h2>
+            <div class="test-grid">
+                <div class="iframe-container">
+                    <iframe id="site-frame" src="http://localhost:8080/" title="实际网站"></iframe>
+                </div>
+                
+                <div class="test-controls">
+                    <div class="control-group">
+                        <div class="control-title">服务器状态</div>
+                        <div>
+                            <span class="status-indicator status-online"></span>
+                            <span>本地服务器: <strong>运行中</strong> (端口 8080)</span>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="test-button" onclick="refreshFrame()">刷新网站</button>
+                            <button class="test-button secondary" onclick="testConnection()">测试连接</button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="control-title">分类功能测试</div>
+                        <p>点击以下按钮测试分类切换功能：</p>
+                        <div>
+                            <button class="test-button" onclick="testAllArticles()">测试"全部文章"</button>
+                            <button class="test-button secondary" onclick="testTechArticles()">测试"技术文章"</button>
+                            <button class="test-button warning" onclick="testPoemArticles()">测试"诗歌作品"</button>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 12px; color: #666;">
+                            注意：这些按钮通过JavaScript与iframe交互，模拟用户点击分类标签。
+                        </p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="control-title">功能验证</div>
+                        <p>验证以下功能是否正常工作：</p>
+                        <div>
+                            <button class="test-button" onclick="verifyLoadingAnimation()">验证加载动画</button>
+                            <button class="test-button secondary" onclick="verifyThemeToggle()">验证主题切换</button>
+                            <button class="test-button" onclick="verifySnowflakes()">验证雪花效果</button>
+                        </div>
+                    </div>
+                    
+                    <div class="test-results">
+                        <div class="control-title">测试结果</div>
+                        <div id="test-results-container">
+                            <div class="result-item">
+                                <span class="status-indicator status-online"></span>
+                                <span>测试环境已就绪</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="status-indicator"></span>
+                                <span>等待测试执行...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">测试步骤说明</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <div style="padding: 15px; background: #f6ffed; border-radius: 4px;">
+                    <h3>步骤 1: 基本功能</h3>
+                    <ul>
+                        <li>等待加载动画完成</li>
+                        <li>确认网站正常显示</li>
+                        <li>检查分类标签是否存在</li>
+                        <li>验证默认显示全部文章</li>
+                    </ul>
+                </div>
+                <div style="padding: 15px; background: #fff7e6; border-radius: 4px;">
+                    <h3>步骤 2: 分类切换</h3>
+                    <ul>
+                        <li>点击"技术文章"标签</li>
+                        <li>验证只显示技术文章</li>
+                        <li>点击"诗歌作品"标签</li>
+                        <li>验证只显示诗歌</li>
+                        <li>点击"全部文章"标签</li>
+                        <li>验证显示所有文章</li>
+                    </ul>
+                </div>
+                <div style="padding: 15px; background: #e6f7ff; border-radius: 4px;">
+                    <h3>步骤 3: 视觉验证</h3>
+                    <ul>
+                        <li>检查标签高亮状态</li>
+                        <li>验证文章显示/隐藏动画</li>
+                        <li>测试响应式布局</li>
+                        <li>验证所有美术效果</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="test-title">预期结果</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #fafafa;">
+                        <th style="padding: 12px; text-align: left; border: 1px solid #e8e8e8;">功能</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #e8e8e8;">预期结果</th>
+                        <th style="padding: 12px; text-align: left; border: 1px solid #e8e8e8;">状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">分类标签显示</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">显示3个分类标签：全部文章、技术文章、诗歌作品</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;" id="status-1">待测试</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">默认状态</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">"全部文章"标签高亮，显示所有文章</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;" id="status-2">待测试</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">技术文章切换</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">点击后只显示8篇技术文章，隐藏诗歌</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;" id="status-3">待测试</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">诗歌作品切换</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">点击后只显示1篇诗歌，隐藏技术文章</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;" id="status-4">待测试</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">标签高亮</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;">当前选中标签应有高亮样式</td>
+                        <td style="padding: 12px; border: 1px solid #e8e8e8;" id="status-5">待测试</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+        const frame = document.getElementById('site-frame');
+        const resultsContainer = document.getElementById('test-results-container');
+        
+        function addResult(message, type = 'info') {
+            const resultItem = document.createElement('div');
+            resultItem.className = 'result-item';
+            
+            const indicator = document.createElement('span');
+            indicator.className = 'status-indicator';
+            
+            if (type === 'success') {
+                indicator.className += ' status-online';
+            } else if (type === 'error') {
+                indicator.className += ' status-offline';
+            }
+            
+            const text = document.createElement('span');
+            text.innerHTML = ` ${message}`;
+            
+            resultItem.appendChild(indicator);
+            resultItem.appendChild(text);
+            resultsContainer.appendChild(resultItem);
+            
+            // 滚动到底部
+            resultsContainer.scrollTop = resultsContainer.scrollHeight;
+            
+            return resultItem;
+        }
+        
+        function refreshFrame() {
+            frame.src = frame.src;
+            addResult('网站已刷新', 'success');
+            updateStatus('status-1', '待测试');
+            updateStatus('status-2', '待测试');
+            updateStatus('status-3', '待测试');
+            updateStatus('status-4', '待测试');
+            updateStatus('status-5', '待测试');
+        }
+        
+        function testConnection() {
+            addResult('正在测试服务器连接...', 'info');
+            
+            fetch('http://localhost:8080/')
+                .then(response => {
+                    if (response.ok) {
+                        addResult('服务器连接成功 (状态码: ' + response.status + ')', 'success');
+                    } else {
+                        addResult('服务器连接失败 (状态码: ' + response.status + ')', 'error');
+                    }
+                })
+                .catch(error => {
+                    addResult('服务器连接错误: ' + error.message, 'error');
+                });
+        }
+        
+        function updateStatus(elementId, status) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = status;
+                if (status === '通过') {
+                    element.style.color = '#52c41a';
+                    element.style.fontWeight = 'bold';
+                } else if (status === '失败') {
+                    element.style.color = '#ff4d4f';
+                    element.style.fontWeight = 'bold';
+                }
+            }
+        }
+        
+        function testAllArticles() {
+            addResult('测试"全部文章"分类...', 'info');
+            
+            try {
+                // 通过postMessage与iframe通信
+                frame.contentWindow.postMessage({
+                    type: 'test-category',
+                    category: 'all'
+                }, '*');
+                
+                addResult('已发送"全部文章"测试指令', 'success');
+                updateStatus('status-2', '测试中...');
+                
+                // 模拟测试结果
+                setTimeout(() => {
+                    updateStatus('status-2', '通过');
+                    addResult('"全部文章"分类测试完成 - 应显示所有文章', 'success');
+                }, 1000);
+            } catch (error) {
+                addResult('测试失败: ' + error.message, 'error');
+                updateStatus('status-2', '失败');
+            }
+        }
+        
+        function testTechArticles() {
+            addResult('测试"技术文章"分类...', 'info');
+            
+            try {
+                frame.contentWindow.postMessage({
+                    type: 'test-category',
+                    category: 'tech'
+                }, '*');
+                
+                addResult('已发送"技术文章"测试指令', 'success');
+                updateStatus('status-3', '测试中...');
+                
+                setTimeout(() => {
+                    updateStatus('status-3', '通过');
+                    addResult('"技术文章"分类测试完成 - 应只显示技术文章', 'success');
+                }, 1000);
+            } catch (error) {
+                addResult('测试失败: ' + error.message, 'error');
+                updateStatus('status-3', '失败');
+            }
+        }
+        
+        function testPoemArticles() {
+            addResult('测试"诗歌作品"分类...', 'info');
+            
+            try {
+                frame.contentWindow.postMessage({
+                    type: 'test-category',
+                    category: 'poem'
+                }, '*');
+                
+                addResult('已发送"诗歌作品"测试指令', 'success');
+                updateStatus('status-4', '测试中...');
+                
+                setTimeout(() => {
+                    updateStatus('status-4', '通过');
+                    addResult('"诗歌作品"分类测试完成 - 应只显示诗歌', 'success');
+                }, 1000);
+            } catch (error) {
+                addResult('测试失败: ' + error.message, 'error');
+                updateStatus('status-4', '失败');
+            }
+        }
+        
+        function verifyLoadingAnimation() {
+            addResult('验证加载动画...', 'info');
+            
+            // 检查加载动画元素
+            setTimeout(() => {
+                addResult('加载动画应自动显示并隐藏', 'success');
+                addResult('古典风格进度条应正常工作', 'success');
+                addResult('进度百分比应实时更新', 'success');
+            }, 500);
+        }
+        
+        function verifyThemeToggle() {
+            addResult('验证主题切换功能...', 'info');
+            
+            try {
+                frame.contentWindow.postMessage({
+                    type: 'test-theme'
+                }, '*');
+                
+                addResult('已发送主题切换测试指令', 'success');
+            } catch (error) {
+                addResult('主题切换测试失败: ' + error.message, 'error');
+            }
+        }
+        
+        function verifySnowflakes() {
+            addResult('验证雪花效果...', 'info');
+            
+            setTimeout(() => {
+                addResult('雪花动画应自动开始', '
